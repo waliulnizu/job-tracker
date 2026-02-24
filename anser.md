@@ -14,3 +14,22 @@ let div = document.createElement("div");
 div.innerText = "Hello";
 document.body.appendChild(div);
 
+ans 3:
+Event Bubbling হলো এমন একটি প্রক্রিয়া যেখানে event প্রথমে target element-এ ঘটে, তারপর parent → grandparent হয়ে উপরের দিকে propagate করে।
+
+ans 4:
+Event Delegation হলো parent element-এ event listener বসিয়ে child element-এর event handle করা।
+এটি useful কারণ:
+
+কম memory ব্যবহার করে
+
+Dynamic element handle করা যায়
+
+Performance ভালো হয়
+
+ans 5:
+Difference between preventDefault() and stopPropagation()
+
+preventDefault() → Browser-এর default action বন্ধ করে।
+
+stopPropagation() → Event bubbling (propagation) বন্ধ করে।
