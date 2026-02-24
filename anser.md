@@ -5,3 +5,12 @@ querySelector() → CSS selector দিয়ে প্রথম matching element �
 querySelectorAll() → CSS selector দিয়ে সব matching element রিটার্ন করে (NodeList, static)।
 
 
+ans 2: 
+document.createElement() দিয়ে element তৈরি করি।
+Content যোগ করি (innerText / innerHTML)।
+appendChild() বা append() দিয়ে DOM-এ insert করি।
+
+let div = document.createElement("div");
+div.innerText = "Hello";
+document.body.appendChild(div);
+
