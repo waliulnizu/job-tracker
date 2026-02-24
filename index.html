@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-100">
+    <header class="border-b border-slate-200 bg-slate-50">
+        <div class="mx-auto max-w-6xl px-4 py-8">
+            <h1 class="text-3xl font-bold text-slate-900 md:text-4xl">Job Application Tracker</h1>
+
+            <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="rounded-xl border border-slate-100 bg-white px-6 py-4 shadow-sm">
+                    <p class="text-sm font-medium text-slate-500">Total</p>
+                    <p id="total-count" class="mt-2 text-3xl font-semibold text-slate-900">0</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 bg-white px-6 py-4 shadow-sm">
+                    <p class="text-sm font-medium text-slate-500">Interview</p>
+                    <p id="interview-count" class="mt-2 text-3xl font-semibold text-emerald-600">0</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-100 bg-white px-6 py-4 shadow-sm">
+                    <p class="text-sm font-medium text-slate-500">Rejected</p>
+                    <p id="rejected-count" class="mt-2 text-3xl font-semibold text-rose-600">0</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+        <div class="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div>
+                <h2 class="text-2xl font-semibold text-slate-900 md:text-3xl">Job Applications</h2>
+            </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center">
+            <div class="inline-flex rounded-lg bg-slate-100 p-1 gap-3">
+                <button onclick="toggleJobStatus('all')" id="filter-all" class="cursor-pointer rounded-md px-4 py-1.5 text-sm font-medium bg-black text-white">All</button>
+                <button onclick="toggleJobStatus('interview')" id="filter-interview" class="cursor-pointer rounded-md px-4 py-1.5 text-sm font-medium">Interview</button>
+                <button onclick="toggleJobStatus('rejected')" id="filter-rejected" class="cursor-pointer rounded-md px-4 py-1.5 text-sm font-medium ">Rejected</button>
+            </div>
+        </div>
+
+        <!-- filtered Card  -->
+         <section id="filtered-card" class="filtered-card mt-6 space-y-5">
+            
+         </section>
+
+        <section id="job-list" class="job-list mt-6 space-y-5">
+            <article id="job-mobile-first" data-status="not-applied" class="job-card flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+                <div class="job-card__body space-y-3">
+                    <div class="job-card__header">
+                        <h3 class="jobName job-card__company text-lg font-semibold text-slate-900">Mobile First Corp</h3>
+                        <p class="jobTitle job-card__role text-sm font-medium text-slate-500">React Native Developer</p>
+                    </div>
+                    <div class="job-card__meta flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="jobLocation job-card__meta-item">Remote</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobType job-card__meta-item">Full-time</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobSalary job-card__meta-item">$125,000 - $170,000</span>
+                    </div>
+                    <div class="job-card__status-row flex items-center gap-3">
+                        <span id="job-mobile-first-status" class="jobStatus job-card__status-pill inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">NOT APPLIED</span>
+                    </div>
+                    <p class="jobDesc job-card__description text-sm leading-relaxed text-slate-600">
+                        Build cross-platform mobile features in React Native and ship performance-focused updates for a large user base.
+                    </p>
+                    <div class="job-card__actions flex flex-wrap gap-2">
+                        <button id="job-mobile-first-interview-btn" class="job-card__btn job-card__btn--interview cursor-pointer rounded-md border border-emerald-500 bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white">Interview</button>
+                        <button id="job-mobile-first-reject-btn" class="job-card__btn job-card__btn--rejected cursor-pointer rounded-md border border-rose-500 bg-white px-4 py-1.5 text-sm font-medium text-rose-600">Rejected</button>
+                    </div>
+                </div>
+                <button id="job-mobile-first-delete-btn" class="job-card__delete mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-xs font-medium text-slate-400 hover:bg-slate-50">
+                    Delete
+                </button>
+            </article>
+
+            <article id="job-webflow-agency" data-status="not-applied" class="job-card flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+                <div class="job-card__body space-y-3">
+                    <div class="job-card__header">
+                        <h3 class="jobName job-card__company text-lg font-semibold text-slate-900">WebFlow Agency</h3>
+                        <p class="jobTitle job-card__role text-sm font-medium text-slate-500">Web Designer &amp; Developer</p>
+                    </div>
+                    <div class="job-card__meta flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="jobLocation job-card__meta-item">Los Angeles, CA</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobType job-card__meta-item">Part-time</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobSalary job-card__meta-item">$75,000 - $110,000</span>
+                    </div>
+                    <div class="job-card__status-row flex items-center gap-3">
+                        <span id="job-webflow-agency-status" class="jobStatus job-card__status-pill inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">NOT APPLIED</span>
+                    </div>
+                    <p class="jobDesc job-card__description text-sm leading-relaxed text-slate-600">
+                        Design responsive landing pages and build WebFlow components with clean interaction patterns and strong visual hierarchy.
+                    </p>
+                    <div class="job-card__actions flex flex-wrap gap-2">
+                        <button id="job-webflow-agency-interview-btn" class="job-card__btn job-card__btn--interview cursor-pointer rounded-md border border-emerald-500 bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white">Interview</button>
+                        <button id="job-webflow-agency-reject-btn" class="job-card__btn job-card__btn--rejected cursor-pointer rounded-md border border-rose-500 bg-white px-4 py-1.5 text-sm font-medium text-rose-600">Rejected</button>
+                    </div>
+                </div>
+                <button id="job-webflow-agency-delete-btn" class="job-card__delete mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-xs font-medium text-slate-400 hover:bg-slate-50">
+                    Delete
+                </button>
+            </article>
+
+            <article id="job-dataviz-solutions" data-status="not-applied" class="job-card flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+                <div class="job-card__body space-y-3">
+                    <div class="job-card__header">
+                        <h3 class="jobName job-card__company text-lg font-semibold text-slate-900">DataViz Solutions</h3>
+                        <p class="jobTitle job-card__role text-sm font-medium text-slate-500">Data Visualization Specialist</p>
+                    </div>
+                    <div class="job-card__meta flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="jobLocation job-card__meta-item">Boston, MA</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobType job-card__meta-item">Full-time</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobSalary job-card__meta-item">$120,000 - $160,000</span>
+                    </div>
+                    <div class="job-card__status-row flex items-center gap-3">
+                        <span id="job-dataviz-solutions-status" class="jobStatus job-card__status-pill inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">NOT APPLIED</span>
+                    </div>
+                    <p class="jobDesc job-card__description text-sm leading-relaxed text-slate-600">
+                        Turn product analytics into interactive dashboards using D3.js and modern component-driven UI patterns.
+                    </p>
+                    <div class="job-card__actions flex flex-wrap gap-2">
+                        <button id="job-dataviz-solutions-interview-btn" class="job-card__btn job-card__btn--interview cursor-pointer rounded-md border border-emerald-500 bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white">Interview</button>
+                        <button id="job-dataviz-solutions-reject-btn" class="job-card__btn job-card__btn--rejected cursor-pointer rounded-md border border-rose-500 bg-white px-4 py-1.5 text-sm font-medium text-rose-600">Rejected</button>
+                    </div>
+                </div>
+                <button id="job-dataviz-solutions-delete-btn" class="job-card__delete mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-xs font-medium text-slate-400 hover:bg-slate-50">
+                    Delete
+                </button>
+            </article>
+
+            <article id="job-cloudfirst-inc" data-status="not-applied" class="job-card flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+                <div class="job-card__body space-y-3">
+                    <div class="job-card__header">
+                        <h3 class="jobName job-card__company text-lg font-semibold text-slate-900">CloudFirst Inc</h3>
+                        <p class="jobTitle job-card__role text-sm font-medium text-slate-500">Backend Developer</p>
+                    </div>
+                    <div class="job-card__meta flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="jobLocation job-card__meta-item">Seattle, WA</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobType job-card__meta-item">Full-time</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobSalary job-card__meta-item">$135,000 - $185,000</span>
+                    </div>
+                    <div class="job-card__status-row flex items-center gap-3">
+                        <span id="job-cloudfirst-inc-status" class="jobStatus job-card__status-pill inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">NOT APPLIED</span>
+                    </div>
+                    <p class="jobDesc job-card__description text-sm leading-relaxed text-slate-600">
+                        Maintain Node services on AWS, improve observability, and ship reliability upgrades across core APIs.
+                    </p>
+                    <div class="job-card__actions flex flex-wrap gap-2">
+                        <button id="job-cloudfirst-inc-interview-btn" class="job-card__btn job-card__btn--interview cursor-pointer rounded-md border border-emerald-500 bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white">Interview</button>
+                        <button id="job-cloudfirst-inc-reject-btn" class="job-card__btn job-card__btn--rejected cursor-pointer rounded-md border border-rose-500 bg-white px-4 py-1.5 text-sm font-medium text-rose-600">Rejected</button>
+                    </div>
+                </div>
+                <button id="job-cloudfirst-inc-delete-btn" class="job-card__delete mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-xs font-medium text-slate-400 hover:bg-slate-50">
+                    Delete
+                </button>
+            </article>
+
+            <article id="job-innovation-labs" data-status="not-applied" class="job-card flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+                <div class="job-card__body space-y-3">
+                    <div class="job-card__header">
+                        <h3 class="jobName job-card__company text-lg font-semibold text-slate-900">Innovation Labs</h3>
+                        <p class="jobTitle job-card__role text-sm font-medium text-slate-500">UI/UX Engineer</p>
+                    </div>
+                    <div class="job-card__meta flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="jobLocation job-card__meta-item">Austin, TX</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobType job-card__meta-item">Full-time</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobSalary job-card__meta-item">$105,000 - $145,000</span>
+                    </div>
+                    <div class="job-card__status-row flex items-center gap-3">
+                        <span id="job-innovation-labs-status" class="jobStatus job-card__status-pill inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">NOT APPLIED</span>
+                    </div>
+                    <p class="jobDesc job-card__description text-sm leading-relaxed text-slate-600">
+                        Design accessible UI components and refine product flows with strong interaction design and usability testing.
+                    </p>
+                    <div class="job-card__actions flex flex-wrap gap-2">
+                        <button id="job-innovation-labs-interview-btn" class="job-card__btn job-card__btn--interview cursor-pointer rounded-md border border-emerald-500 bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white">Interview</button>
+                        <button id="job-innovation-labs-reject-btn" class="job-card__btn job-card__btn--rejected cursor-pointer rounded-md border border-rose-500 bg-white px-4 py-1.5 text-sm font-medium text-rose-600">Rejected</button>
+                    </div>
+                </div>
+                <button id="job-innovation-labs-delete-btn" class="job-card__delete mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-xs font-medium text-slate-400 hover:bg-slate-50">
+                    Delete
+                </button>
+            </article>
+
+            <article id="job-startupxyz" data-status="not-applied" class="job-card flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+                <div class="job-card__body space-y-3">
+                    <div class="job-card__header">
+                        <h3 class="jobName job-card__company text-lg font-semibold text-slate-900">StartupXYZ</h3>
+                        <p class="jobTitle job-card__role text-sm font-medium text-slate-500">Full Stack Engineer</p>
+                    </div>
+                    <div class="job-card__meta flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="jobLocation job-card__meta-item">Remote</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobType job-card__meta-item">Full-time</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobSalary job-card__meta-item">$118,000 - $158,000</span>
+                    </div>
+                    <div class="job-card__status-row flex items-center gap-3">
+                        <span id="job-startupxyz-status" class="jobStatus job-card__status-pill inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">NOT APPLIED</span>
+                    </div>
+                    <p class="jobDesc job-card__description text-sm leading-relaxed text-slate-600">
+                        Build and maintain product features across Node APIs and a modern React UI with focus on speed and correctness.
+                    </p>
+                    <div class="job-card__actions flex flex-wrap gap-2">
+                        <button id="job-startupxyz-interview-btn" class="job-card__btn job-card__btn--interview cursor-pointer rounded-md border border-emerald-500 bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white">Interview</button>
+                        <button id="job-startupxyz-reject-btn" class="job-card__btn job-card__btn--rejected cursor-pointer rounded-md border border-rose-500 bg-white px-4 py-1.5 text-sm font-medium text-rose-600">Rejected</button>
+                    </div>
+                </div>
+                <button id="job-startupxyz-delete-btn" class="job-card__delete mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-xs font-medium text-slate-400 hover:bg-slate-50">
+                    Delete
+                </button>
+            </article>
+
+            <article id="job-techcorp-industries" data-status="not-applied" class="job-card flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+                <div class="job-card__body space-y-3">
+                    <div class="job-card__header">
+                        <h3 class="jobName job-card__company text-lg font-semibold text-slate-900">TechCorp Industries</h3>
+                        <p class="jobTitle job-card__role text-sm font-medium text-slate-500">Senior Frontend Developer</p>
+                    </div>
+                    <div class="job-card__meta flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="jobLocation job-card__meta-item">San Francisco, CA</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobType job-card__meta-item">Full-time</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobSalary job-card__meta-item">$145,000 - $210,000</span>
+                    </div>
+                    <div class="job-card__status-row flex items-center gap-3">
+                        <span id="job-techcorp-industries-status" class="jobStatus job-card__status-pill inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">NOT APPLIED</span>
+                    </div>
+                    <p class="jobDesc job-card__description text-sm leading-relaxed text-slate-600">
+                        Own key UI surfaces in a TypeScript codebase, improve performance, and build reusable design-system components.
+                    </p>
+                    <div class="job-card__actions flex flex-wrap gap-2">
+                        <button id="job-techcorp-industries-interview-btn" class="job-card__btn job-card__btn--interview cursor-pointer rounded-md border border-emerald-500 bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white">Interview</button>
+                        <button id="job-techcorp-industries-reject-btn" class="job-card__btn job-card__btn--rejected cursor-pointer rounded-md border border-rose-500 bg-white px-4 py-1.5 text-sm font-medium text-rose-600">Rejected</button>
+                    </div>
+                </div>
+                <button id="job-techcorp-industries-delete-btn" class="job-card__delete mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-xs font-medium text-slate-400 hover:bg-slate-50">
+                    Delete
+                </button>
+            </article>
+
+            <article id="job-brightfuture-co" data-status="not-applied" class="job-card flex items-start justify-between gap-4 rounded-xl border border-slate-100 bg-white px-6 py-5 shadow-sm">
+                <div class="job-card__body space-y-3">
+                    <div class="job-card__header">
+                        <h3 class="jobName job-card__company text-lg font-semibold text-slate-900">BrightFuture Co</h3>
+                        <p class="jobTitle job-card__role text-sm font-medium text-slate-500">Frontend Engineer</p>
+                    </div>
+                    <div class="job-card__meta flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span class="jobLocation job-card__meta-item">New York, NY</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobType job-card__meta-item">Full-time</span>
+                        <span class="job-card__meta-sep h-1 w-1 rounded-full bg-slate-300"></span>
+                        <span class="jobSalary job-card__meta-item">$112,000 - $152,000</span>
+                    </div>
+                    <div class="job-card__status-row flex items-center gap-3">
+                        <span id="job-brightfuture-co-status" class="jobStatus job-card__status-pill inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">NOT APPLIED</span>
+                    </div>
+                    <p class="jobDesc job-card__description text-sm leading-relaxed text-slate-600">
+                        Build polished UI in React, collaborate with design, and improve accessibility and performance across key pages.
+                    </p>
+                    <div class="job-card__actions flex flex-wrap gap-2">
+                        <button id="job-brightfuture-co-interview-btn" class="job-card__btn job-card__btn--interview cursor-pointer rounded-md border border-emerald-500 bg-emerald-500 px-4 py-1.5 text-sm font-medium text-white">Interview</button>
+                        <button id="job-brightfuture-co-reject-btn" class="job-card__btn job-card__btn--rejected cursor-pointer rounded-md border border-rose-500 bg-white px-4 py-1.5 text-sm font-medium text-rose-600">Rejected</button>
+                    </div>
+                </div>
+                <button id="job-brightfuture-co-delete-btn" class="job-card__delete mt-1 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-slate-200 text-xs font-medium text-slate-400 hover:bg-slate-50">
+                    Delete
+                </button>
+            </article>
+        </section>
+
+        <div class="mt-8 flex items-center justify-between">
+            <h3 class="text-lg font-semibold text-slate-900">Available Jobs</h3>
+            <span id="job-count-label" class="text-sm font-medium text-slate-500">8 jobs</span>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
